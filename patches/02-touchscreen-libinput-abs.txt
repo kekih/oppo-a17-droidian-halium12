@@ -1,0 +1,6 @@
+File: kernel/drivers/input/touchscreen/oplus_touchscreen/touchpanel_common_driver.c
+After:
+    input_set_abs_params(ts->input_dev, ABS_MT_TOUCH_MAJOR, 0, 255, 0, 0);
+Add:
+    input_set_abs_params(ts->input_dev, ABS_MT_WIDTH_MAJOR, 0, 255, 0, 0);
+    input_set_abs_params(ts->input_dev, ABS_MT_PRESSURE, 0, 255, 0, 0);

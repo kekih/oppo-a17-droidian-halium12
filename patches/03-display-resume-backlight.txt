@@ -1,0 +1,18 @@
+File: kernel/drivers/misc/mediatek/video/mt6765/videox/primary_display.c
+Summary of verified backlight wake fix across DISP_SLEPT -> FB_RESUME:
+1. Track state globally:
+   static unsigned int g_bl_last_level;
+   static unsigned int g_bl_pending_level;
+   static unsigned int g_bl_last_nonzero = 255;
+   static bool g_bl_pending_valid;
+2. In primary_display_suspend() after primary_set_state(DISP_SLEPT):
+   g_bl_last_level = 0;
+3. In primary_display_setbacklight(unsigned int level):
+   - Save g_bl_last_nonzero = level when level > 0
+   - Skip duplicate check only when (g_bl_last_level == level && pgc->state != DISP_SLEPT)
+   - If pgc->state == DISP_SLEPT: reset g_bl_last_level = 0, cache g_bl_pending_level = level / g_bl_pending_valid = (level > 0)
+   - Otherwise update HW backlight and set g_bl_last_level = level
+4. In primary_display_resume():
+   - Check was_slept = (pgc->state == DISP_SLEPT) under _primary_path_lock
+   - Compute do_restore_bl = (was_slept && primary_display_get_power_mode_nolock() == FB_RESUME)
+   - After _primary_path_unlock(), if do_restore_bl, restore via primary_display_setbacklight(restore_bl)

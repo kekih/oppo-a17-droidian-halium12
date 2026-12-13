@@ -1,0 +1,7 @@
+1) File: kernel/drivers/gpu/mediatek/gpu_rgx/m1.13ED5776728/services/include/rogue/rgx_fwif_km.h
+Inside struct RGXFWIF_FWCOMMONCONTEXT (insert after ui32PrioritySeqNum):
++	IMG_UINT32				ui32ReservedBeforeServerCtxID; /*!< Matches stock rgx.fw/kernel ABI (+80) */
+
+2) File: kernel/drivers/gpu/mediatek/gpu_rgx/m1.13ED5776728/include/config_kernel_user_mt6765.h
+Uncomment:
+#define MTK_USE_HW_APM

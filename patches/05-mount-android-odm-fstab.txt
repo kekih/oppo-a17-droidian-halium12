@@ -1,0 +1,6 @@
+File: /usr/sbin/mount-android.sh (already applied inside rootfs_oppo_a17.img.zst)
+1. Mount /dev/mapper/dynpart-odm${ab_slot_suffix} (fallback _b/_a) at /odm (ro) before checking /vendor_dlkm.
+2. Replace:
+   fstab=$(ls /vendor/etc/fstab*)
+   With:
+   fstab=$(ls /vendor/etc/fstab.* 2>/dev/null | grep -v enableswap | head -n 1)
